@@ -1,0 +1,5 @@
+results_dir: results/smoke
+tracking_uri: sqlite:///results/smoke/mlflow.db
+first_production_month: "2011-07"
+max_iter: 20
+n_bootstrap: 100

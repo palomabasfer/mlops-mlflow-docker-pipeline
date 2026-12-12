@@ -1,18 +1,12 @@
-FROM python:3.9-slim
-
+FROM python:3.12-slim
 WORKDIR /app
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
-
-COPY requirements.txt setup.py ./
-RUN pip install --no-cache-dir -r requirements.txt && pip install --no-cache-dir -e .
-
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml LICENSE ./
 COPY src/ ./src/
-COPY tests/ ./tests/
-
-EXPOSE 5000
-
-CMD ["pytest"]
+RUN pip install --no-cache-dir -e .
+COPY scripts/ ./scripts/
+COPY configs/ ./configs/
+COPY results/ ./results/
+ENV PYTHONPATH=src
+EXPOSE 8000
+CMD ["python", "-m", "demandops.app", "--host", "0.0.0.0"]

@@ -1,0 +1,29 @@
+/* This app's own look: fonts, palette and layout on top of the structural rules in style.css. */
+@font-face { font-family: "Archivo"; font-weight: 400; font-display: swap; src: url("fonts/archivo-400.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 600; font-display: swap; src: url("fonts/archivo-600.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 900; font-display: swap; src: url("fonts/archivo-900.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 400; font-display: swap; src: url("fonts/space-mono-400.woff2") format("woff2"); }
+:root { --bg: #121212; --bg-2: #191919; --surface: #1c1c1c; --surface-2: #272727; --line: #f2f2ea; --line-soft: #4a4a45; --text: #f2f2ea; --muted: #bdbdb3; --faint: #85857d; --accent: #ffd400; --accent-2: #6fa8ff; --ink-on-accent: #121212; --grid: rgba(189,189,179,.15); --glow: rgba(255,212,0,.22); --shadow: 6px 6px 0 #ffd400; --logistic: #4f8cf0; --forest: #b58f00; --boosting: #199e70; --cal: #d9632c; --oracle: #9a9a90; --bad: #ff6257; --good: #35c28c; --font: "Archivo", system-ui, sans-serif; --head: "Archivo", system-ui, sans-serif; --mono: "Space Mono", Menlo, monospace; color-scheme: dark; }
+:root[data-theme="light"] { --bg: #f1efe6; --bg-2: #e8e5d8; --surface: #ffffff; --surface-2: #f1efe6; --line: #111111; --line-soft: #c9c6b8; --text: #111111; --muted: #46463f; --faint: #77776d; --accent: #1f3fd1; --accent-2: #111111; --ink-on-accent: #ffffff; --grid: rgba(17,17,17,.12); --glow: rgba(31,63,209,.15); --shadow: 6px 6px 0 #111111; --logistic: #2c4feb; --forest: #876300; --boosting: #049e60; --cal: #c6470e; --oracle: #6c6c63; --bad: #d1261b; --good: #00764f; color-scheme: light; }
+h1, h2, h3 { font-family: var(--head); }
+:root { --radius: 0px; --radius-sm: 0px; }
+body { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 32px 32px; background-repeat: repeat; }
+*, *::before, *::after { border-radius: 0 !important; }
+.topbar { background: #ffd400; --text: #111; --muted: #222; --line: #111; --surface: #fff; --surface-2: #fff0a0; color: #111; backdrop-filter: none; border-bottom: 3px solid #111; padding-top: 0; padding-bottom: 0; align-items: stretch; min-height: 62px; }
+.brand { align-self: center; font-weight: 900; text-transform: uppercase; font-size: 20px; } .brand-bg { fill: #111; } .brand svg path { stroke: #ffd400; }
+.tabs { gap: 0; align-items: stretch; margin-left: 18px; } .tabs a { display: flex; align-items: center; padding: 0 20px; color: #111; text-transform: uppercase; font-weight: 900; font-size: 13px; border-left: 3px solid #111; }
+.tabs a:last-child { border-right: 3px solid #111; } .tabs a:hover { background: #fff0a0; } .tabs a.active { background: #111; color: #ffd400; box-shadow: none; }
+.top-actions { align-self: center; } .icon-btn { border: 2px solid #111; color: #111; }
+h1 { font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 5.6vw, 66px); line-height: .98; letter-spacing: -.035em; } h2 { font-weight: 900; text-transform: uppercase; font-size: 24px; }
+.hero h1 .grad { background: #ffd400; color: #111; -webkit-background-clip: border-box; background-clip: border-box; padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.eyebrow { font-family: var(--mono); font-weight: 400; color: var(--text); background: var(--surface); border: 2px solid var(--line); display: inline-block; padding: 3px 10px; margin-bottom: 14px; letter-spacing: .08em; }
+.card { border: 3px solid var(--line); box-shadow: var(--shadow); }
+.grid { gap: 22px; } .two { gap: 26px; }
+.kpi { background: var(--surface); } .kpi::after { display: none; } .kpi .value { font-weight: 900; font-size: 46px; } .kpi .label { font-family: var(--mono); text-transform: uppercase; font-size: 11.5px; }
+.kpi:nth-child(1) { background: var(--accent); color: var(--ink-on-accent); } .kpi:nth-child(1) .label, .kpi:nth-child(1) .sub { color: var(--ink-on-accent); }
+.btn { border: 3px solid var(--line); font-weight: 900; text-transform: uppercase; box-shadow: 4px 4px 0 var(--line); } .btn:active { transform: translate(4px, 4px); box-shadow: none; }
+.badge, .chip, .seg, input.field, input[type="text"], textarea.field, .field select, .field input, .tip, .btrack { border: 2px solid var(--line) !important; }
+.btrack { height: 16px; }
+table.t th { border-bottom: 3px solid var(--line); color: var(--text); font-family: var(--mono); }
+
+.eyebrow { width: fit-content; justify-self: start; }
